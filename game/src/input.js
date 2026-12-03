@@ -12,7 +12,9 @@ export function createInput(canvas) {
   let clicks = [];
 
   function keyName(event) {
-    const k = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    // Lower-case every key: 'ArrowUp' must match 'arrowup', 'Escape' must
+    // match 'escape'. The space bar is reported as ' ' and becomes 'space'.
+    const k = event.key.toLowerCase();
     return k === ' ' ? 'space' : k;
   }
 
